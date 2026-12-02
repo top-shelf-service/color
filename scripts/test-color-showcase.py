@@ -100,12 +100,17 @@ with tempfile.TemporaryDirectory(prefix="color-showcase-test-") as temp:
         b"app.ts", b"app.js", b"current", b"broken-link",
     ):
         assert name in output, f"missing filesystem example: {name!r}"
+    filesystem = output.split(b"2. REAL FILESYSTEM CLASSIFICATION", 1)[1].split(
+        b"3. HIERARCHY EMPHASIS", 1
+    )[0]
     for role in ("directory", "links", "scripts", "typescript", "javascript"):
         rgb = roles[role]
         sgr = f"\x1b[38;2;{rgb[0]};{rgb[1]};{rgb[2]}m".encode()
-        assert sgr in output, f"filesystem renderer did not use {role}"
+        assert sgr in filesystem, f"filesystem renderer did not use {role}"
     broken = f"\x1b[38;2;{roles['errors'][0]};{roles['errors'][1]};{roles['errors'][2]}m".encode()
-    assert broken in output, "broken symlink did not use the errors role"
+    assert broken in filesystem, "broken symlink did not use the errors role"
+    ordinary = f"\x1b[1m\x1b[38;2;{roles['files'][0]};{roles['files'][1]};{roles['files'][2]}m".encode()
+    assert ordinary not in output, "ordinary file role unexpectedly received hierarchy bold"
     assert list(temp_root.iterdir()) == [], "showcase left temporary files behind"
 
     rc, plain = execute("color showcase", tty=False)

@@ -26,7 +26,6 @@ color doctor
 
 ```bash
 color help
-color showcase
 color_ls
 color man idempotency
 color search 'database'

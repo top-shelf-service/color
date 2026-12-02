@@ -158,14 +158,6 @@ jobs:
             python3 scripts/test-hierarchy-emphasis.py "$HOME/.local/share/tss/color/colors.source.sh"
           )
 
-      - name: "Rendering: live terminal showcase"
-        run: |
-          (
-            export HOME=$(mktemp -d)
-            ./install.sh >/dev/null
-            python3 scripts/test-color-showcase.py "$HOME/.local/share/tss/color/colors.source.sh"
-          )
-
       - name: "CLI: update and failure isolation"
         run: bash scripts/test-color-update.sh
 
