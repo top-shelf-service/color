@@ -21,7 +21,7 @@
 
 set -euo pipefail
 
-VERSION="3.4.0"
+VERSION="3.5.0"
 
 GREEN='\033[0;32m'; RED='\033[0;31m'; BLUE='\033[0;34m'; YELLOW='\033[1;33m'; NC='\033[0m'
 info()    { echo -e "${BLUE}[INFO]${NC} $1"; }
@@ -268,6 +268,8 @@ fi
     echo "[ -r \"\$HOME/.bash_aliases\" ] && . \"\$HOME/.bash_aliases\""
     echo 'if declare -F __color_aliases_startup >/dev/null; then __color_aliases_startup || :; fi'
   fi
+  echo 'if declare -F __color_ls_refresh >/dev/null; then __color_ls_refresh || :; fi'
+  echo 'if declare -F __color_ls_enable_command >/dev/null; then __color_ls_enable_command || :; fi'
   echo "$END_MARK"
 } >> "$BASHRC"
 success "Managed block written to .bashrc"

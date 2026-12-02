@@ -31,7 +31,7 @@ else
   G='\033[0;32m'; R='\033[0;31m'; Y='\033[1;33m'; B='\033[0;34m'; DIM='\033[2m'; NC='\033[0m'
 fi
 
-TOTAL=39
+TOTAL=40
 n=0; pass=0; fail=0; skip=0
 declare -a FAILED=()
 START=$(date +%s)
@@ -343,6 +343,13 @@ t "hook registers a dark role against a light background" c28
 section "FILESYSTEM RENDERING"
 c29() { newhome; inst && "${CLEAN[@]}" HOME="$H" bash scripts/test-filesystem-rendering.sh "$RT/colors.source.sh"; }
 t "semantic filenames and classification symbols" c29
+
+section "NATIVE LS PALETTE"
+if command -v python3 >/dev/null 2>&1; then
+  t "native ls palette and interactive startup preservation" python3 scripts/test-native-ls-palette.py
+else
+  t_skip "native ls palette and interactive startup preservation" "python3 not installed"
+fi
 
 section "HIERARCHY EMPHASIS"
 c30() { newhome; inst && "${CLEAN[@]}" HOME="$H" python3 scripts/test-hierarchy-emphasis.py "$RT/colors.source.sh"; }

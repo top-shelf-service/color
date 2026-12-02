@@ -150,6 +150,9 @@ jobs:
             bash scripts/test-filesystem-rendering.sh "$HOME/.local/share/tss/color/colors.source.sh"
           )
 
+      - name: "Rendering: native ls palette and interactive startup"
+        run: python3 scripts/test-native-ls-palette.py
+
       - name: "Rendering: hierarchy emphasis"
         run: |
           (

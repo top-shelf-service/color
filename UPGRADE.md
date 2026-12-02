@@ -1,3 +1,27 @@
+# 3.5.0 — native filesystem colors
+
+The interactive Bash installer now connects the verified Color role palette to
+normal GNU `ls` output automatically. Directories, regular files, symbolic
+links, broken links, shell scripts, TypeScript, JavaScript and Node native
+modules use the configured semantic roles.
+
+The integration:
+- derives `LS_COLORS` from the loaded role cache;
+- refreshes the native palette after role edits and runtime reloads;
+- preserves a pre-existing user `ls` alias or function;
+- respects `NO_COLOR` and `TERM=dumb`;
+- uses `gnuls` when available and keeps `color_ls` as the explicit semantic
+  long-listing command.
+
+Existing installations that already define a color-enabled `ls` command pick
+up the palette after `color update`. If an installation has no `ls` alias or
+function, rerun `./install.sh` once to add the managed startup hook. New
+installations receive the integration automatically.
+
+The v3.4.0 release tag is preserved unchanged.
+
+---
+
 # 2.0.5 → 3.1.0
 
 Run `./install.sh`. It migrates a pre-3.0 `~/ctl_environment` into the runtime
