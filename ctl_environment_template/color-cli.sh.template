@@ -4,6 +4,7 @@ color() {
   local sub="${1:-help}"
   if [ "$#" -gt 0 ]; then shift; fi
   case "$sub" in
+    showcase) __color_showcase "$@"; return ;;
     aliases)
       if [ "$#" -eq 0 ]; then
         __color_aliases inspect
@@ -39,7 +40,7 @@ color() {
     return 2
   fi
   case "$sub" in
-    help|-h|--help) printf '%s\n' 'Usage: color {update|backup|restore <backup-runtime-path>|help|version|list|validate}' '       color man [term]' '       color search <keyword>' '       color doctor [--fix]' '       color reload' '       color show <role>' '       color add <role> <category> <hierarchy> [--hex "#RRGGBB"]' '       color edit <role> <hex> | <role> <category> <hierarchy> --hex <hex>' '       color preview <role> <hex>' '       color aliases [update]' ;;
+    help|-h|--help) printf '%s\n' 'Usage: color {update|backup|restore <backup-runtime-path>|help|version|list|validate}' '       color man [term]' '       color search <keyword>' '       color doctor [--fix]' '       color reload' '       color show <role>' '       color add <role> <category> <hierarchy> [--hex "#RRGGBB"]' '       color edit <role> <hex> | <role> <category> <hierarchy> --hex <hex>' '       color preview <role> <hex>' '       color aliases [update]' '       color showcase' ;;
     version) cat "$COLOR_RUNTIME_HOME/.version" ;;
     list) color_roles ;;
     validate) color_validate ;;
@@ -55,6 +56,81 @@ color() {
     *) printf 'color: unknown command %s; see color help\n' "$sub" >&2; return 2 ;;
   esac
 }
+
+
+# Read-only visual tour. It uses the installed role map and the existing
+# renderers; its filesystem fixtures live in a temporary directory only.
+__color_showcase() (
+  set -euo pipefail
+  if [ "$#" -ne 0 ]; then
+    echo 'Usage: color showcase' >&2
+    exit 2
+  fi
+  if [ "${COLOR_SYSTEM_READY:-0}" -ne 1 ]; then
+    echo 'color showcase: the Color renderer is not loaded' >&2
+    exit 1
+  fi
+
+  local version fixture
+  version=$(cat "$COLOR_RUNTIME_HOME/.version")
+  fixture=$(mktemp -d "${TMPDIR:-/tmp}/color-showcase.XXXXXX")
+  trap 'rm -rf -- "$fixture"' EXIT
+
+  __color_showcase_sample() {
+    local role="$1" sample="$2" hex
+    if ! hex=$(get_color_by_role "$role"); then
+      printf '  %-12s %s\n' "$role" 'not loaded' >&2
+      return 1
+    fi
+    printf '  %-12s %-7s ' "$role" "$hex"
+    color_apply "$role" "$sample"
+  }
+
+  printf '\nColor showcase — installed Color %s\n' "$version"
+  printf 'Live samples use your current role configuration.\n'
+  printf '\n1. ALL 11 SEMANTIC ROLES\n'
+  __color_showcase_sample directory   'src/  directory'
+  __color_showcase_sample prompt      'user@penguin:~/project$  prompt'
+  __color_showcase_sample files       'README.md  regular file'
+  __color_showcase_sample links       'current -> README.md  symbolic link'
+  __color_showcase_sample scripts     'deploy.sh  shell script'
+  __color_showcase_sample errors      '[ERROR] configuration rejected'
+  __color_showcase_sample warnings    '[WARNING] retry recommended'
+  __color_showcase_sample success     '[SUCCESS] validation passed'
+  __color_showcase_sample typescript  'app.ts  TypeScript source'
+  __color_showcase_sample javascript  'app.js  JavaScript source'
+  __color_showcase_sample nodejs      'node server.js  Node.js runtime'
+
+  mkdir -p "$fixture/src"
+  printf '%s\n' '# Color showcase fixture' > "$fixture/README.md"
+  printf '%s\n' '{"name":"color-showcase"}' > "$fixture/package.json"
+  printf '%s\n' 'export const answer: number = 42;' > "$fixture/app.ts"
+  printf '%s\n' 'console.log("hello");' > "$fixture/app.js"
+  printf '%s\n' 'console.log("server");' > "$fixture/server.js"
+  printf '%s\n' '#!/usr/bin/env bash' 'printf "demo\\n"' > "$fixture/deploy.sh"
+  printf '%s\n' 'ordinary text file' > "$fixture/notes.txt"
+  chmod +x "$fixture/deploy.sh"
+  ln -s README.md "$fixture/current"
+  ln -s missing-target "$fixture/broken-link"
+
+  printf '\n2. REAL FILESYSTEM CLASSIFICATION\n'
+  printf 'A temporary sample directory rendered by color_ls:\n'
+  color_ls "$fixture"
+
+  printf '\n3. HIERARCHY EMPHASIS\n'
+  printf 'Alert and feedback roles are bold; ordinary roles keep normal weight.\n'
+  color_apply errors   '[ERROR] an operation failed'
+  color_apply warnings '[WARNING] attention is required'
+  color_apply success  '[SUCCESS] the operation completed'
+  color_apply files    'README.md — ordinary file, normal weight'
+  color_apply nodejs   'node — runtime identity, normal weight'
+
+  if [ ! -t 1 ]; then
+    printf '\nRun color showcase directly in your terminal to see ANSI colors.\n'
+    printf 'Redirected output intentionally stays plain.\n'
+  fi
+  printf '\nNo role data, cache, aliases or shell startup files were changed.\n'
+)
 
 # Role writes use the existing hook, which owns the runtime lock. Reload
 # only after it exits, so neither path attempts to acquire a nested lock.

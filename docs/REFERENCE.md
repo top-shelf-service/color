@@ -56,6 +56,7 @@ After a one-time normal install from a trusted Git checkout, `color update` fetc
 | `color doctor [--fix]` | Diagnose without writes; optionally repair the generated cache and reload |
 | `color reload` / `color_reload` | Validate, repair cache if necessary, and reload the calling shell |
 | `color show <role>` | Inspect the current on-disk role record |
+| `color showcase` | Demonstrate all 11 live roles, filesystem classification and hierarchy emphasis without changing configuration |
 | `color add <role> <category> <hierarchy> [--hex <hex>]` | Register a new role; reject duplicates |
 | `color edit <role> <hex>` | Change an existing role's colour, preserving identity |
 | `color edit <role> <category> <hierarchy> --hex <hex>` | Explicitly change category, hierarchy and colour |
@@ -65,6 +66,10 @@ After a one-time normal install from a trusted Git checkout, `color update` fetc
 | `install_hook.sh <role> <category> <hierarchy>` | Register a new role |
 
 **Managed Color shortcuts:** `color aliases` inspects `colorreload`, `colortest` and `colorroles` (the Color-specific aliases already shipped in the existing alias template). `color aliases update` explicitly enables those shortcuts in the runtime, adds only absent names to the calling shell and reports existing conflicts without replacing them. Neither command writes or sources `~/.bash_aliases`. Inspection reports active aliases/commands and conservative literal personal-file references; it does not evaluate dynamic shell code. A name mentioned in an unloaded personal file is deferred until startup. Normal installations add an opt-in startup hook after the existing personal alias source; existing installations upgraded with `color update` need one normal `install.sh` run (without `--skip-aliases`) to install that hook. The marker persists across runtime updates and repeated alias updates; each new shell gets the current shipped definitions only where no personal alias or command already exists. Existing legacy aliases are not migrated or overwritten, even if their definitions differ. Open a new shell for changed shipped definitions. Malformed personal syntax, unsafe paths or a held runtime update lock reject the explicit operation. Existing install flags and uninstall behavior are unchanged; use `uninstall.sh --keep-aliases` to retain personal aliases.
+
+### Live terminal showcase
+
+Run `color showcase` directly in a terminal to see all 11 roles using the currently installed palette, followed by a real `color_ls` listing of temporary sample files (directory, regular file, symbolic link, broken link, shell script, TypeScript and JavaScript). It also contrasts bold alert/feedback roles with normal-weight roles. The fixture directory is removed automatically. The command does not write role data, generated cache, aliases or shell startup files. When output is redirected, the existing renderer deliberately emits plain text; run it directly in a supported terminal to see the colors.
 
 ### Role management
 
