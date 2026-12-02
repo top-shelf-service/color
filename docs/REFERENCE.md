@@ -60,7 +60,11 @@ palette is refreshed whenever the role cache is reloaded, including after
 `color edit`, `color reload` and `color update`. `NO_COLOR` and
 `TERM=dumb` prevent Color from exporting its palette or adding its own alias.
 `color_ls` remains the explicit semantic long-listing command and shares the
-same palette generator.
+same palette generator. A runtime-only `color update` deliberately leaves
+`.bashrc` unchanged. Existing installations already using a color-enabled
+`ls` alias receive the new palette when the loader is refreshed; if no
+`ls` alias or function exists, run the normal `./install.sh` once to add
+the managed startup hook.
 
 ## Commands
 

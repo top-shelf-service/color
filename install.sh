@@ -268,6 +268,7 @@ fi
     echo "[ -r \"\$HOME/.bash_aliases\" ] && . \"\$HOME/.bash_aliases\""
     echo 'if declare -F __color_aliases_startup >/dev/null; then __color_aliases_startup || :; fi'
   fi
+  echo 'if declare -F __color_ls_refresh >/dev/null; then __color_ls_refresh || :; fi'
   echo 'if declare -F __color_ls_enable_command >/dev/null; then __color_ls_enable_command || :; fi'
   echo "$END_MARK"
 } >> "$BASHRC"
