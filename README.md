@@ -16,7 +16,7 @@ Color makes technical concepts easier to recognize in the terminal through consi
 Requires Bash on Linux, Git, jq and standard GNU utilities. On Debian or Ubuntu, install missing dependencies with `sudo apt-get install git jq`.
 
 ```bash
-git clone --branch main https://github.com/top-shelf-service/color.git
+git clone --branch v3.5.0 https://github.com/top-shelf-service/color.git
 cd color
 ./install.sh
 source ~/.bashrc
@@ -46,7 +46,7 @@ color update
 
 ## Project status
 
-Stable release baseline: [v3.4.0](https://github.com/top-shelf-service/color/tree/v3.4.0). The default `main` branch carries the current integration work; use the release tag when you need the frozen v3.4.0 baseline.
+Stable release: [v3.5.0](https://github.com/top-shelf-service/color/tree/v3.5.0). The previous [v3.4.0 release](https://github.com/top-shelf-service/color/tree/v3.4.0) remains available and unchanged.
 
 ## License
 

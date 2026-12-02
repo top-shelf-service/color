@@ -18,7 +18,7 @@ rt="$XDG_DATA_HOME/tss/color"
 # shellcheck source=/dev/null
 source "$rt/colors.source.sh"
 color help | grep -q update
-[ "$(color version)" = 3.4.0 ]
+[ "$(color version)" = 3.5.0 ]
 color list > "$work/list"
 grep -q directory "$work/list"
 color validate >/dev/null
@@ -166,7 +166,7 @@ cmp "$work/bashrc" "$HOME/.bashrc"
 cmp "$work/aliases" "$HOME/.bash_aliases"
 [ ! -e "$rt.update-lock" ]
 printf 'CLI diagnostics and safe cache repair contract passed.\n'
-sed -i 's/VERSION="3.4.0"/VERSION="3.4.1"/' "$work/upstream/install.sh"
+sed -i 's/VERSION="3.5.0"/VERSION="3.5.1"/' "$work/upstream/install.sh"
 # Change the reference in the candidate, not the trusted checkout.
 jq '(.terms[] | select(.id == "file") | .example) = "updated-reference-fixture.txt"' \
   "$work/upstream/docs/vocabulary.json" > "$work/updated-vocabulary"
@@ -174,7 +174,7 @@ cp "$work/updated-vocabulary" "$work/upstream/docs/vocabulary.json"
 git -C "$work/upstream" add install.sh docs/vocabulary.json
 git -C "$work/upstream" -c user.name=Test -c user.email=test@example.invalid commit -qm update
 color update
-[ "$(color version)" = 3.4.1 ]
+[ "$(color version)" = 3.5.1 ]
 # A promoted staged cache must be regenerated for the live runtime path.
 color doctor > "$work/post-update-doctor"
 grep -Fq HEALTHY "$work/post-update-doctor"
@@ -193,7 +193,7 @@ mkdir "$rt.update-lock"
 if color update; then echo 'Concurrent update accepted' >&2; exit 1; fi
 rmdir "$rt.update-lock"
 # Force the promotion rename to fail, after the old runtime has been moved.
-sed -i 's/VERSION="3.4.1"/VERSION="3.4.2"/' "$work/upstream/install.sh"
+sed -i 's/VERSION="3.5.1"/VERSION="3.5.2"/' "$work/upstream/install.sh"
 git -C "$work/upstream" add install.sh
 git -C "$work/upstream" -c user.name=Test -c user.email=test@example.invalid commit -qm promotion
 mkdir "$work/bin"
@@ -210,7 +210,7 @@ exec "$COLOR_TEST_REAL_MV" "$@"
 SH
 chmod +x "$work/bin/mv"
 if PATH="$work/bin:$PATH" color update; then echo 'Failed promotion reported success' >&2; exit 1; fi
-[ "$(color version)" = 3.4.1 ]
+[ "$(color version)" = 3.5.1 ]
 cmp "$work/roles" "$rt/color_roles.json"
 color validate >/dev/null
 [ ! -e "$rt.update-lock" ]
@@ -220,7 +220,7 @@ printf '%s\n' '{broken' > "$work/upstream/docs/vocabulary.json"
 git -C "$work/upstream" add docs/vocabulary.json
 git -C "$work/upstream" -c user.name=Test -c user.email=test@example.invalid commit -qm malformed-vocabulary
 if color update; then echo 'Invalid vocabulary update accepted' >&2; exit 1; fi
-[ "$(color version)" = 3.4.1 ]
+[ "$(color version)" = 3.5.1 ]
 cmp "$work/updated-vocabulary" "$rt/vocabulary.json"
 cmp "$work/roles" "$rt/color_roles.json"
 [ ! -e "$rt.update-lock" ]
@@ -232,7 +232,7 @@ mv "$work/laws" "$laws"
 git -C "$work/upstream" add .
 git -C "$work/upstream" -c user.name=Test -c user.email=test@example.invalid commit -qm rejected
 if color update; then echo 'Invalid update accepted' >&2; exit 1; fi
-[ "$(color version)" = 3.4.1 ]
+[ "$(color version)" = 3.5.1 ]
 cmp "$work/roles" "$rt/color_roles.json"
 cmp "$work/bashrc" "$HOME/.bashrc"
 cmp "$work/aliases" "$HOME/.bash_aliases"
