@@ -144,33 +144,33 @@ color_apply() {
 # Native GNU ls palette. One emitter feeds both the interactive shell and
 # color_ls so the two renderers cannot drift apart.
 __color_ls_sgr() {
-  local ansi="\${COLOR_ROLE_ANSI[$1]:-}"
+  local ansi="${COLOR_ROLE_ANSI[$1]:-}"
   [ -n "$ansi" ] || return 1
-  ansi="\${ansi#$'\033['}"
-  printf '%s' "\${ansi%m}"
+  ansi="${ansi#$'\033['}"
+  printf '%s' "${ansi%m}"
 }
 
 __color_ls_palette() {
-  local di="\${COLOR_ROLE_ANSI[directory]:-}"
-  local file_sgr="\${COLOR_ROLE_ANSI[files]:-}"
-  local ln="\${COLOR_ROLE_ANSI[links]:-}"
-  local sh="\${COLOR_ROLE_ANSI[scripts]:-}"
-  local ts="\${COLOR_ROLE_ANSI[typescript]:-}"
-  local js="\${COLOR_ROLE_ANSI[javascript]:-}"
-  local err="\${COLOR_ROLE_ANSI[errors]:-}"
-  local node="\${COLOR_ROLE_ANSI[nodejs]:-}"
+  local di="${COLOR_ROLE_ANSI[directory]:-}"
+  local file_sgr="${COLOR_ROLE_ANSI[files]:-}"
+  local ln="${COLOR_ROLE_ANSI[links]:-}"
+  local sh="${COLOR_ROLE_ANSI[scripts]:-}"
+  local ts="${COLOR_ROLE_ANSI[typescript]:-}"
+  local js="${COLOR_ROLE_ANSI[javascript]:-}"
+  local err="${COLOR_ROLE_ANSI[errors]:-}"
+  local node="${COLOR_ROLE_ANSI[nodejs]:-}"
   local role
   for role in directory files links scripts typescript javascript errors nodejs; do
-    [ -n "\${COLOR_ROLE_ANSI[$role]:-}" ] || return 1
+    [ -n "${COLOR_ROLE_ANSI[$role]:-}" ] || return 1
   done
-  di="\${di#$'\033['}"; di="\${di%m}"
-  file_sgr="\${file_sgr#$'\033['}"; file_sgr="\${file_sgr%m}"
-  ln="\${ln#$'\033['}"; ln="\${ln%m}"
-  sh="\${sh#$'\033['}"; sh="\${sh%m}"
-  ts="\${ts#$'\033['}"; ts="\${ts%m}"
-  js="\${js#$'\033['}"; js="\${js%m}"
-  err="\${err#$'\033['}"; err="\${err%m}"
-  node="\${node#$'\033['}"; node="\${node%m}"
+  di="${di#$'\033['}"; di="${di%m}"
+  file_sgr="${file_sgr#$'\033['}"; file_sgr="${file_sgr%m}"
+  ln="${ln#$'\033['}"; ln="${ln%m}"
+  sh="${sh#$'\033['}"; sh="${sh%m}"
+  ts="${ts#$'\033['}"; ts="${ts%m}"
+  js="${js#$'\033['}"; js="${js%m}"
+  err="${err#$'\033['}"; err="${err%m}"
+  node="${node#$'\033['}"; node="${node%m}"
   printf 'di=%s:fi=%s:ln=%s:ex=00:su=00:sg=00:ca=00:mh=00:tw=%s:ow=%s:st=%s:pi=%s:so=%s:bd=%s:cd=%s:do=%s:or=%s:mi=%s:*.sh=%s:*.ts=%s:*.tsx=%s:*.mts=%s:*.cts=%s:*.js=%s:*.mjs=%s:*.cjs=%s:*.node=%s' \
     "$di" "$file_sgr" "$ln" "$di" "$di" "$di" \
     "$file_sgr" "$file_sgr" "$file_sgr" "$file_sgr" "$file_sgr" \
@@ -180,10 +180,10 @@ __color_ls_palette() {
 # Rebuild the exported native palette from the just-loaded role cache.
 # This is interactive-shell state only; scripts keep their normal environment.
 __color_ls_refresh() {
-  [ "\${COLOR_SYSTEM_READY:-0}" -eq 1 ] || return 1
+  [ "${COLOR_SYSTEM_READY:-0}" -eq 1 ] || return 1
   case "$-" in *i*) ;; *) return 0 ;; esac
-  [ -z "\${NO_COLOR:-}" ] || return 0
-  [ "\${TERM:-dumb}" != dumb ] || return 0
+  [ -z "${NO_COLOR:-}" ] || return 0
+  [ "${TERM:-dumb}" != dumb ] || return 0
   local palette
   palette="$(__color_ls_palette)" || return 1
   export LS_COLORS="$palette"
@@ -192,10 +192,10 @@ __color_ls_refresh() {
 # Add a native ls color switch only when the user has not defined ls already.
 # Personal aliases and functions always take precedence.
 __color_ls_enable_command() {
-  [ "\${COLOR_SYSTEM_READY:-0}" -eq 1 ] || return 1
+  [ "${COLOR_SYSTEM_READY:-0}" -eq 1 ] || return 1
   case "$-" in *i*) ;; *) return 0 ;; esac
-  [ -z "\${NO_COLOR:-}" ] || return 0
-  [ "\${TERM:-dumb}" != dumb ] || return 0
+  [ -z "${NO_COLOR:-}" ] || return 0
+  [ "${TERM:-dumb}" != dumb ] || return 0
   if ! alias ls >/dev/null 2>&1 && ! declare -F ls >/dev/null 2>&1; then
     if command -v gnuls >/dev/null 2>&1; then
       alias ls='gnuls --color=auto'
