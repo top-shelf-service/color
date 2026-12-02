@@ -38,11 +38,29 @@ symlinks, move the runtime anywhere, and it still works.
 
 ## Minimal management CLI
 
-After a one-time normal install from a trusted Git checkout, `color update` fetches that checkout's `origin/main`, stages the existing runtime, runs the existing installer and validator on the candidate, then replaces the live runtime and reloads the calling shell. The prior runtime is retained inside a sibling `.color-backup.*/runtime` directory. A per-runtime update lock rejects overlapping updates; normal failures and catchable signals attempt to restore the prior runtime. A hard kill or power loss during replacement may require manual recovery from the retained backup; a stale lock is deliberately not removed automatically. The source checkout is not modified (only Git fetch metadata changes). The runtime-only update preserves role data, personal aliases, shell startup files and Nano settings; shipped runtime policy and code are refreshed. External schema/law overrides and symlinks inside the runtime are rejected. Git is required for update only. Use `color help`, `color version`, `color list`, and `color validate` for the other commands. The v3.4.0 runtime scope is frozen; additional commands are not planned absent a demonstrated need.
+After a one-time normal install from a trusted Git checkout, `color update` fetches that checkout's `origin/main`, stages the existing runtime, runs the existing installer and validator on the candidate, then replaces the live runtime and reloads the calling shell. The prior runtime is retained inside a sibling `.color-backup.*/runtime` directory. A per-runtime update lock rejects overlapping updates; normal failures and catchable signals attempt to restore the prior runtime. A hard kill or power loss during replacement may require manual recovery from the retained backup; a stale lock is deliberately not removed automatically. The source checkout is not modified (only Git fetch metadata changes). The runtime-only update preserves role data, personal aliases, shell startup files and Nano settings; shipped runtime policy and code are refreshed. External schema/law overrides and symlinks inside the runtime are rejected. Git is required for update only. Use `color help`, `color version`, `color list`, and `color validate` for the other commands. The v3.4.0 release tag remains the immutable baseline; current main-branch work adds native `ls` palette integration without changing role data.
 
 **Configuration recovery:** `backup=$(color backup)` creates a verified sibling `.color-backup.*/runtime` snapshot and prints its absolute path. `color restore "$backup"` restores only `color_roles.json`, validated against the current installed policy; it does not downgrade runtime code, policy or version, restore aliases, or copy the old cache. The calling shell reloads after a successful restore. Explicit backups include a role-file SHA-256 checksum; older update snapshots without that checksum are accepted based on current policy validation, not byte-integrity proof. Restore rejects invalid input before promotion and keeps the previous runtime in a retained snapshot. Both commands share the update lock and staged promotion/rollback path. Keep the printed path, and do not edit backup files. Backups are local snapshots, not off-device disaster recovery. If the loader/runtime itself is missing or the lock is stale after a hard kill/power loss, manual recovery from a trusted retained runtime or reinstall is required; these shell commands do not bypass the lock. The installed registration hook shares this lock; other out-of-band runtime edits are not coordinated and must not run during management operations.
 
 **Diagnostics and repair:** `color doctor` observes the installed runtime without creating a lock, rebuilding or sourcing the cache, or changing files. It returns 0 for healthy on-disk checks, 3 for a missing/stale generated cache, or 1 for unknown/unsafe conditions. Health means required files are present, shell syntax checks and role policy validation pass, and the cache matches its source; it does not attest code provenance, in-memory palette freshness, or shell startup integrity. `color doctor --fix` and `color reload` acquire the existing update/restore lock, validate before repair, rebuild only the generated cache when necessary, and reload the caller from the verified cache snapshot. Neither rewrites roles, policy, aliases or startup files. Missing managed code, invalid policy/roles, unsafe paths and a held or stale lock require manual investigation; no automatic reinstall or lock removal. If the loader is missing in a fresh shell, the command itself may be unavailable. The installed registration hook shares the same lock; do not edit runtime files out of band during management transactions. Read-only diagnosis is observational, not a lock-held integrity snapshot.
+
+## Native `ls` palette
+
+In interactive Bash terminals, normal `ls` uses the current Color role palette through
+`LS_COLORS`. The loader generates that mapping from the verified role cache; it
+covers directories, regular files, symbolic links, broken links, shell scripts,
+TypeScript, JavaScript and Node native modules. The special message roles
+(`errors`, `warnings` and `success`) remain message roles rather than file
+classifications.
+
+The installer enables `ls --color=auto` only when no personal `ls` alias or
+function already exists (using `gnuls` when available). It runs after the
+personal alias file is sourced, so an existing user definition wins. The
+palette is refreshed whenever the role cache is reloaded, including after
+`color edit`, `color reload` and `color update`. `NO_COLOR` and
+`TERM=dumb` prevent Color from exporting its palette or adding its own alias.
+`color_ls` remains the explicit semantic long-listing command and shares the
+same palette generator.
 
 ## Commands
 
