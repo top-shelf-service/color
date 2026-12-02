@@ -352,6 +352,14 @@ else
   t_skip "hierarchy emphasis and plain fallback" "no python3 — test only"
 fi
 
+section "TERMINAL SHOWCASE"
+c31() { newhome; inst && "${CLEAN[@]}" HOME="$H" python3 scripts/test-color-showcase.py "$RT/colors.source.sh"; }
+if command -v python3 >/dev/null 2>&1; then
+  t "live terminal showcase and read-only cleanup" c31
+else
+  t_skip "live terminal showcase and read-only cleanup" "python3 not installed"
+fi
+
 section "UPDATE CLI"
 if command -v git >/dev/null 2>&1; then
   t "CLI update and failure isolation" bash scripts/test-color-update.sh
