@@ -49,7 +49,7 @@ After a one-time normal install from a trusted Git checkout, `color update` fetc
 In interactive Bash terminals, normal `ls` uses the current Color role palette through
 `LS_COLORS`. The loader generates that mapping from the verified role cache; it
 covers directories, regular files, symbolic links, broken links, shell scripts,
-TypeScript, JavaScript and Node native modules. The special message roles
+TypeScript, JavaScript, Python and Node native modules. The special message roles
 (`errors`, `warnings` and `success`) remain message roles rather than file
 classifications.
 
@@ -78,7 +78,7 @@ the managed startup hook.
 | `color doctor [--fix]` | Diagnose without writes; optionally repair the generated cache and reload |
 | `color reload` / `color_reload` | Validate, repair cache if necessary, and reload the calling shell |
 | `color show <role>` | Inspect the current on-disk role record |
-| `color showcase` | Demonstrate all 11 live roles, filesystem classification and hierarchy emphasis without changing configuration |
+| `color showcase` | Demonstrate all 12 live roles, filesystem classification and hierarchy emphasis without changing configuration |
 | `color add <role> <category> <hierarchy> [--hex <hex>]` | Register a new role; reject duplicates |
 | `color edit <role> <hex>` | Change an existing role's colour, preserving identity |
 | `color edit <role> <category> <hierarchy> --hex <hex>` | Explicitly change category, hierarchy and colour |
@@ -91,7 +91,7 @@ the managed startup hook.
 
 ### Live terminal showcase
 
-Run `color showcase` directly in a terminal to see all 11 roles using the currently installed palette, followed by a real `color_ls` listing of temporary sample files (directory, regular file, symbolic link, broken link, shell script, TypeScript and JavaScript). It also contrasts bold alert/feedback roles with normal-weight roles. The fixture directory is removed automatically. The command does not write role data, generated cache, aliases or shell startup files. When output is redirected, the existing renderer deliberately emits plain text; run it directly in a supported terminal to see the colors.
+Run `color showcase` directly in a terminal to see all 12 roles using the currently installed palette, followed by a real `color_ls` listing of temporary sample files (directory, regular file, symbolic link, broken link, shell script, TypeScript, JavaScript and Python). It also contrasts bold alert/feedback roles with normal-weight roles. The fixture directory is removed automatically. The command does not write role data, generated cache, aliases or shell startup files. When output is redirected, the existing renderer deliberately emits plain text; run it directly in a supported terminal to see the colors.
 
 ### Role management
 

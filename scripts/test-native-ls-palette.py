@@ -129,7 +129,7 @@ def run():
         install(home)
         fixture = home / "fixture"
         (fixture / "directory").mkdir(parents=True)
-        for name in ("README.md", "deploy.sh", "app.ts", "app.js", "addon.node"):
+        for name in ("README.md", "deploy.sh", "app.ts", "app.js", "app.py", "addon.node"):
             (fixture / name).write_text("fixture\n", encoding="utf-8")
         (fixture / "deploy.sh").chmod(0o755)
         (fixture / "current").symlink_to("README.md")
@@ -157,6 +157,7 @@ ls "$HOME/fixture"
             ("#FF9E4A", "deploy.sh"),
             ("#42B3FF", "app.ts"),
             ("#F7DF1E", "app.js"),
+            ("#4B8BBE", "app.py"),
             ("#68A063", "addon.node"),
         )
         for hex_value, filename in expected:

@@ -88,7 +88,7 @@ __color_showcase() (
 
   printf '\nColor showcase — installed Color %s\n' "$version"
   printf 'Live samples use your current role configuration.\n'
-  printf '\n1. ALL 11 SEMANTIC ROLES\n'
+  printf '\n1. ALL 12 SEMANTIC ROLES\n'
   __color_showcase_sample directory   'src/  directory'
   __color_showcase_sample prompt      'user@penguin:~/project$  prompt'
   __color_showcase_sample files       'README.md  regular file'
@@ -99,6 +99,7 @@ __color_showcase() (
   __color_showcase_sample success     '[SUCCESS] validation passed'
   __color_showcase_sample typescript  'app.ts  TypeScript source'
   __color_showcase_sample javascript  'app.js  JavaScript source'
+  __color_showcase_sample python      'app.py  Python source'
   __color_showcase_sample nodejs      'node server.js  Node.js runtime'
 
   mkdir -p "$fixture/src"
@@ -106,6 +107,7 @@ __color_showcase() (
   printf '%s\n' '{"name":"color-showcase"}' > "$fixture/package.json"
   printf '%s\n' 'export const answer: number = 42;' > "$fixture/app.ts"
   printf '%s\n' 'console.log("hello");' > "$fixture/app.js"
+  printf '%s\n' 'print("hello")' > "$fixture/app.py"
   printf '%s\n' 'console.log("server");' > "$fixture/server.js"
   printf '%s\n' '#!/usr/bin/env bash' 'printf "demo\\n"' > "$fixture/deploy.sh"
   printf '%s\n' 'ordinary text file' > "$fixture/notes.txt"

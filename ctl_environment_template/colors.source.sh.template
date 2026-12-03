@@ -159,8 +159,9 @@ __color_ls_palette() {
   local js="${COLOR_ROLE_ANSI[javascript]:-}"
   local err="${COLOR_ROLE_ANSI[errors]:-}"
   local node="${COLOR_ROLE_ANSI[nodejs]:-}"
+  local py="${COLOR_ROLE_ANSI[python]:-}"
   local role
-  for role in directory files links scripts typescript javascript errors nodejs; do
+  for role in directory files links scripts typescript javascript errors nodejs python; do
     [ -n "${COLOR_ROLE_ANSI[$role]:-}" ] || return 1
   done
   di="${di#$'\033['}"; di="${di%m}"
@@ -171,10 +172,11 @@ __color_ls_palette() {
   js="${js#$'\033['}"; js="${js%m}"
   err="${err#$'\033['}"; err="${err%m}"
   node="${node#$'\033['}"; node="${node%m}"
-  printf 'di=%s:fi=%s:ln=%s:ex=00:su=00:sg=00:ca=00:mh=00:tw=%s:ow=%s:st=%s:pi=%s:so=%s:bd=%s:cd=%s:do=%s:or=%s:mi=%s:*.sh=%s:*.ts=%s:*.tsx=%s:*.mts=%s:*.cts=%s:*.js=%s:*.mjs=%s:*.cjs=%s:*.node=%s' \
+  py="${py#$'\033['}"; py="${py%m}"
+  printf 'di=%s:fi=%s:ln=%s:ex=00:su=00:sg=00:ca=00:mh=00:tw=%s:ow=%s:st=%s:pi=%s:so=%s:bd=%s:cd=%s:do=%s:or=%s:mi=%s:*.sh=%s:*.ts=%s:*.tsx=%s:*.mts=%s:*.cts=%s:*.js=%s:*.mjs=%s:*.cjs=%s:*.node=%s:*.py=%s' \
     "$di" "$file_sgr" "$ln" "$di" "$di" "$di" \
     "$file_sgr" "$file_sgr" "$file_sgr" "$file_sgr" "$file_sgr" \
-    "$err" "$err" "$sh" "$ts" "$ts" "$ts" "$ts" "$js" "$js" "$js" "$node"
+    "$err" "$err" "$sh" "$ts" "$ts" "$ts" "$ts" "$js" "$js" "$js" "$node" "$py"
 }
 
 # Rebuild the exported native palette from the just-loaded role cache.

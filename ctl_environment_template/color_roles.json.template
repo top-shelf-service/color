@@ -108,5 +108,15 @@
     "source_type": "static",
     "app_linked": "backend",
     "install_hook": "hook_nodejs_installed"
+  },
+  {
+    "role": "python",
+    "category": "development",
+    "color_code": "COLOR_PYTHON",
+    "hex_value": "#4B8BBE",
+    "hierarchy": "language",
+    "source_type": "static",
+    "app_linked": "python",
+    "install_hook": "hook_python_installed"
   }
 ]

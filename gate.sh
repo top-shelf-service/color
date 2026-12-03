@@ -267,7 +267,7 @@ c14() { newhome; inst; cp "$RT/color_roles.json" "$H/before"
 t "rejected hook leaves schema byte-identical" c14
 c15() { newhome; inst; ! hook bad infra wizard >/dev/null 2>&1; }
 t "hook rejects hierarchy outside vocabulary" c15
-c16() { newhome; inst; hook myapp deployment child >/dev/null 2>&1 && [ "$(jq length "$RT/color_roles.json")" = 12 ]; }
+c16() { newhome; inst; hook myapp deployment child >/dev/null 2>&1 && [ "$(jq length "$RT/color_roles.json")" = 13 ]; }
 t "hook registers a legal role" c16
 c17() { newhome; inst; hook myapp deployment child >/dev/null 2>&1; [ -L "$H/.color_roles.json" ]; }
 t "hook preserves the symlink" c17

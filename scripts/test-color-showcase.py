@@ -78,6 +78,7 @@ roles = {
     "success": (0, 255, 0),
     "typescript": (66, 179, 255),
     "javascript": (247, 223, 30),
+    "python": (75, 139, 190),
     "nodejs": (104, 160, 99),
 }
 with tempfile.TemporaryDirectory(prefix="color-showcase-test-") as temp:
@@ -97,13 +98,13 @@ with tempfile.TemporaryDirectory(prefix="color-showcase-test-") as temp:
         assert sgr in output, f"missing hierarchy emphasis for {rgb}"
     for name in (
         b"README.md", b"package.json", b"src/", b"deploy.sh",
-        b"app.ts", b"app.js", b"current", b"broken-link",
+        b"app.ts", b"app.js", b"app.py", b"current", b"broken-link",
     ):
         assert name in output, f"missing filesystem example: {name!r}"
     filesystem = output.split(b"2. REAL FILESYSTEM CLASSIFICATION", 1)[1].split(
         b"3. HIERARCHY EMPHASIS", 1
     )[0]
-    for role in ("directory", "links", "scripts", "typescript", "javascript"):
+    for role in ("directory", "links", "scripts", "typescript", "javascript", "python"):
         rgb = roles[role]
         sgr = f"\x1b[38;2;{rgb[0]};{rgb[1]};{rgb[2]}m".encode()
         assert sgr in filesystem, f"filesystem renderer did not use {role}"
